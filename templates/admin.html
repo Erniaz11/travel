@@ -1,6 +1,124 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Админ-панель</title>
-<link rel="stylesheet" href="../static/css/admin.css">
-<h1>Админ-панель</h1><div id="login"><input id="key" type="password" placeholder="Ключ"><button id="load">Открыть</button><b id="msg" role="status"></b></div>
-<h2>Заявки</h2><div id="list"></div>
-<h2>Туры</h2><p>[название, регион, активность, дни, цена USD, сложность]</p><textarea id="tours"></textarea><button id="save">Сохранить</button>
-<script src="../static/js/admin.js"></script></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111a19">
+  <title>Админ-панель — Kyrgyzstan Travel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="login-mark">KT</div>
+      <p class="login-label">Kyrgyzstan Travel</p>
+      <h1>Администрирование</h1>
+      <p class="login-copy">Введите секретный ключ для управления заявками и турами.</p>
+      <label class="field">
+        <span>Ключ доступа</span>
+        <input id="key" type="password" autocomplete="current-password" placeholder="Введите ключ" required>
+      </label>
+      <button class="primary-button" type="submit">Войти в панель</button>
+      <p class="login-error" id="loginError" role="alert"></p>
+    </form>
+  </div>
+
+  <div class="admin-shell" id="adminShell" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">KT</div>
+        <div><strong>Kyrgyzstan</strong><span>Travel</span></div>
+      </div>
+      <nav class="admin-nav" aria-label="Администрирование">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span>Обзор</button>
+        <button class="nav-item" data-view="requests"><span>▤</span>Заявки <b id="navRequestCount">0</b></button>
+        <button class="nav-item" data-view="tours"><span>⌁</span>Туры</button>
+      </nav>
+      <button class="logout-button" id="logoutButton" type="button">Выйти</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Меню">☰</button>
+        <div>
+          <p class="eyebrow">Панель управления</p>
+          <h1 id="pageTitle">Обзор</h1>
+        </div>
+        <a class="view-site" href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon">▤</div><div><p>Всего заявок</p><strong id="totalRequests">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon accent">●</div><div><p>Новые</p><strong id="newRequests">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon">✓</div><div><p>Подтвержденные</p><strong id="confirmedRequests">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon">⌁</div><div><p>Активных туров</p><strong id="tourCount">0</strong></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">Недавняя активность</p><h2>Последние заявки</h2></div><button class="text-button" data-view-link="requests">Все заявки →</button></div>
+            <div class="request-list" id="recentRequests"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">Каталог</p><h2>Популярные туры</h2></div><button class="text-button" data-view-link="tours">Управлять →</button></div>
+            <div class="mini-tour-list" id="miniTours"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="requestsView">
+        <div class="toolbar">
+          <label class="search-field"><span>⌕</span><input id="requestSearch" type="search" placeholder="Поиск по имени или туру"></label>
+          <select id="statusFilter" class="filter-select" aria-label="Статус заявок">
+            <option value="all">Все статусы</option>
+            <option value="new">Новые</option>
+            <option value="in progress">В работе</option>
+            <option value="confirmed">Подтвержденные</option>
+            <option value="cancelled">Отмененные</option>
+          </select>
+        </div>
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Тур</th><th>Клиент</th><th>Контакт</th><th>Дата / гости</th><th>Статус</th><th>Создана</th></tr></thead>
+              <tbody id="requestsTable"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="requestsEmpty" hidden>Заявки не найдены</div>
+        </div>
+      </section>
+
+      <section class="view" id="toursView">
+        <div class="toolbar">
+          <label class="search-field"><span>⌕</span><input id="tourSearch" type="search" placeholder="Поиск по названию или региону"></label>
+          <button class="primary-button compact" id="addTourButton" type="button">+ Добавить тур</button>
+        </div>
+        <div class="tour-grid" id="tourGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="tour-dialog" id="tourDialog">
+    <form method="dialog" id="tourForm">
+      <div class="dialog-heading"><div><p class="eyebrow">Каталог туров</p><h2 id="tourDialogTitle">Новый тур</h2></div><button class="dialog-close" value="cancel" type="button" id="closeTourDialog" aria-label="Закрыть">×</button></div>
+      <input id="tourIndex" type="hidden">
+      <div class="form-grid">
+        <label class="field wide"><span>Название тура</span><input id="tourName" required></label>
+        <label class="field"><span>Регион</span><input id="tourRegion" required></label>
+        <label class="field"><span>Активность</span><input id="tourActivity" required></label>
+        <label class="field"><span>Длительность, дней</span><input id="tourDays" type="number" min="1" required></label>
+        <label class="field"><span>Цена, USD</span><input id="tourPrice" type="number" min="0" required></label>
+        <label class="field wide"><span>Сложность</span><select id="tourDifficulty"><option>Easy</option><option>Light</option><option>Moderate</option><option>Challenging</option><option>Extreme</option></select></label>
+      </div>
+      <p class="dialog-error" id="tourError" role="alert"></p>
+      <div class="dialog-actions"><button class="secondary-button" type="button" id="cancelTourDialog">Отмена</button><button class="primary-button compact" type="submit">Сохранить тур</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>
