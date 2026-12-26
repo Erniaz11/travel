@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111a19">
+  <meta name="theme-color" content="#faf8f4">
   <title>Админ-панель — Kyrgyzstan Travel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
       <div class="login-mark">KT</div>
       <p class="login-label">Kyrgyzstan Travel</p>
       <h1>Администрирование</h1>
-      <p class="login-copy">Введите секретный ключ для управления заявками и турами.</p>
+      <p class="login-copy">Введите секретный ключ для управления всем сайтом: заявками, турами, местами, фотографиями и текстами.</p>
       <label class="field">
         <span>Ключ доступа</span>
         <input id="key" type="password" autocomplete="current-password" placeholder="Введите ключ" required>
@@ -33,9 +33,12 @@
         <div><strong>Kyrgyzstan</strong><span>Travel</span></div>
       </div>
       <nav class="admin-nav" aria-label="Администрирование">
-        <button class="nav-item active" data-view="dashboard"><span>⌂</span>Обзор</button>
-        <button class="nav-item" data-view="requests"><span>▤</span>Заявки <b id="navRequestCount">0</b></button>
-        <button class="nav-item" data-view="tours"><span>⌁</span>Туры</button>
+        <button class="nav-item active" data-view="dashboard" type="button"><span>⌂</span>Обзор</button>
+        <button class="nav-item" data-view="requests" type="button"><span>▤</span>Заявки <b id="navRequestCount">0</b></button>
+        <button class="nav-item" data-view="tours" type="button"><span>⌁</span>Туры</button>
+        <button class="nav-item" data-view="places" type="button"><span>◎</span>Места</button>
+        <button class="nav-item" data-view="regions" type="button"><span>◈</span>Области</button>
+        <button class="nav-item" data-view="content" type="button"><span>✎</span>Контент и фото</button>
       </nav>
       <button class="logout-button" id="logoutButton" type="button">Выйти</button>
     </aside>
@@ -47,7 +50,10 @@
           <p class="eyebrow">Панель управления</p>
           <h1 id="pageTitle">Обзор</h1>
         </div>
-        <a class="view-site" href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+        <div class="topbar-actions">
+          <button class="icon-button" id="motionToggle" type="button" title="Лёгкий режим анимаций" aria-label="Лёгкий режим анимаций">◌</button>
+          <a class="view-site" href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+        </div>
       </header>
 
       <section class="view active" id="dashboardView">
@@ -59,11 +65,11 @@
         </div>
         <div class="dashboard-grid">
           <section class="panel">
-            <div class="panel-heading"><div><p class="eyebrow">Недавняя активность</p><h2>Последние заявки</h2></div><button class="text-button" data-view-link="requests">Все заявки →</button></div>
+            <div class="panel-heading"><div><p class="eyebrow">Недавняя активность</p><h2>Последние заявки</h2></div><button class="text-button" data-view-link="requests" type="button">Все заявки →</button></div>
             <div class="request-list" id="recentRequests"></div>
           </section>
           <section class="panel">
-            <div class="panel-heading"><div><p class="eyebrow">Каталог</p><h2>Популярные туры</h2></div><button class="text-button" data-view-link="tours">Управлять →</button></div>
+            <div class="panel-heading"><div><p class="eyebrow">Каталог</p><h2>Популярные туры</h2></div><button class="text-button" data-view-link="tours" type="button">Управлять →</button></div>
             <div class="mini-tour-list" id="miniTours"></div>
           </section>
         </div>
@@ -98,6 +104,47 @@
         </div>
         <div class="tour-grid" id="tourGrid"></div>
       </section>
+
+      <section class="view" id="placesView">
+        <div class="toolbar">
+          <label class="search-field"><span>⌕</span><input id="placeSearch" type="search" placeholder="Поиск по месту или области"></label>
+          <button class="primary-button compact" id="addPlaceButton" type="button">+ Добавить место</button>
+        </div>
+        <div class="tour-grid" id="placeGrid"></div>
+      </section>
+
+      <section class="view" id="regionsView">
+        <div class="toolbar">
+          <div class="toolbar-note">Редактируйте описание, фотографии и координаты точек на карте областей.</div>
+        </div>
+        <div class="tour-grid" id="regionGrid"></div>
+      </section>
+
+      <section class="view" id="contentView">
+        <div class="content-grid">
+          <section class="panel content-panel">
+            <div class="panel-heading"><div><p class="eyebrow">Главная страница</p><h2>Тексты и контакты</h2></div><button class="primary-button compact" id="saveSettings" type="button">Сохранить</button></div>
+            <div class="form-grid settings-grid" id="settingsForm"></div>
+          </section>
+
+          <section class="panel content-panel">
+            <div class="panel-heading"><div><p class="eyebrow">Разделы сайта</p><h2>Маршруты, услуги и FAQ</h2></div><button class="primary-button compact" id="saveExtras" type="button">Сохранить</button></div>
+            <div class="form-grid" style="padding:16px">
+              <label class="field wide"><span>Готовые маршруты (JSON: [["Название", ["День 1", "День 2"]], ...])</span><textarea id="extrasItineraries" rows="6"></textarea></label>
+              <label class="field wide"><span>Услуги (JSON: [["Название", "Описание"], ...])</span><textarea id="extrasServices" rows="5"></textarea></label>
+              <label class="field wide"><span>Вопросы и ответы (JSON: [["Вопрос", "Ответ"], ...])</span><textarea id="extrasFaq" rows="5"></textarea></label>
+            </div>
+          </section>
+
+          <section class="panel content-panel">
+            <div class="panel-heading"><div><p class="eyebrow">Библиотека</p><h2>Фотографии сайта</h2></div>
+              <label class="primary-button compact upload-label">+ Загрузить фото<input id="libraryUpload" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden></label>
+            </div>
+            <div class="photo-library" id="photoLibrary"></div>
+            <p class="toolbar-note" style="padding:0 16px 16px">Нажмите на фото, чтобы скопировать его адрес. Загруженные изображения можно прикрепить к любому туру, месту или области.</p>
+          </section>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -112,10 +159,70 @@
         <label class="field"><span>Длительность, дней</span><input id="tourDays" type="number" min="1" required></label>
         <label class="field"><span>Цена, USD</span><input id="tourPrice" type="number" min="0" required></label>
         <label class="field wide"><span>Сложность</span><select id="tourDifficulty"><option>Easy</option><option>Light</option><option>Moderate</option><option>Challenging</option><option>Extreme</option></select></label>
+        <label class="field wide"><span>Короткий рассказ о туре (RU)</span><textarea id="tourDescription" rows="3"></textarea></label>
+        <label class="field wide"><span>Короткий рассказ (EN)</span><textarea id="tourDescriptionEn" rows="2"></textarea></label>
+        <div class="field wide">
+          <span>Фотографии тура</span>
+          <div class="photo-chosen" id="tourPhotos"></div>
+          <button class="secondary-button" type="button" data-picker="tour">Выбрать / загрузить фото</button>
+        </div>
       </div>
       <p class="dialog-error" id="tourError" role="alert"></p>
       <div class="dialog-actions"><button class="secondary-button" type="button" id="cancelTourDialog">Отмена</button><button class="primary-button compact" type="submit">Сохранить тур</button></div>
     </form>
+  </dialog>
+
+  <dialog class="tour-dialog" id="placeDialog">
+    <form method="dialog" id="placeForm">
+      <div class="dialog-heading"><div><p class="eyebrow">Локации</p><h2 id="placeDialogTitle">Новое место</h2></div><button class="dialog-close" type="button" data-close="placeDialog" aria-label="Закрыть">×</button></div>
+      <input id="placeIndex" type="hidden">
+      <div class="form-grid">
+        <label class="field wide"><span>Название</span><input id="placeName" required></label>
+        <label class="field"><span>Область</span><input id="placeRegion" required></label>
+        <label class="field"><span>Категория</span><select id="placeCategory"><option>Lakes</option><option>Gorges</option><option>History</option><option>Mountains</option></select></label>
+        <label class="field wide"><span>Короткая подпись (EN/кратко)</span><input id="placeSummary"></label>
+        <label class="field wide"><span>Рассказ о месте (RU)</span><textarea id="placeDescription" rows="3"></textarea></label>
+        <label class="field wide"><span>Рассказ о месте (EN)</span><textarea id="placeDescriptionEn" rows="2"></textarea></label>
+        <div class="field wide">
+          <span>Фотографии места</span>
+          <div class="photo-chosen" id="placePhotos"></div>
+          <button class="secondary-button" type="button" data-picker="place">Выбрать / загрузить фото</button>
+        </div>
+      </div>
+      <p class="dialog-error" id="placeError" role="alert"></p>
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-close="placeDialog">Отмена</button><button class="primary-button compact" type="submit">Сохранить место</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="tour-dialog" id="regionDialog">
+    <form method="dialog" id="regionForm">
+      <div class="dialog-heading"><div><p class="eyebrow">Области</p><h2 id="regionDialogTitle">Область</h2></div><button class="dialog-close" type="button" data-close="regionDialog" aria-label="Закрыть">×</button></div>
+      <input id="regionIndex" type="hidden">
+      <div class="form-grid">
+        <label class="field wide"><span>Название области</span><input id="regionName" required></label>
+        <label class="field"><span>Координата X на карте</span><input id="regionX" type="number" min="300" max="980" required></label>
+        <label class="field"><span>Координата Y на карте</span><input id="regionY" type="number" min="150" max="620" required></label>
+        <label class="field wide"><span>Описание области</span><textarea id="regionDescription" rows="3"></textarea></label>
+        <div class="field wide">
+          <span>Фотографии области</span>
+          <div class="photo-chosen" id="regionPhotos"></div>
+          <button class="secondary-button" type="button" data-picker="region">Выбрать / загрузить фото</button>
+        </div>
+      </div>
+      <p class="dialog-error" id="regionError" role="alert"></p>
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-close="regionDialog">Отмена</button><button class="primary-button compact" type="submit">Сохранить область</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="tour-dialog photo-dialog" id="photoDialog">
+    <div class="dialog-heading"><div><p class="eyebrow">Библиотека</p><h2>Выберите фотографии</h2></div><button class="dialog-close" type="button" data-close="photoDialog" aria-label="Закрыть">×</button></div>
+    <div class="toolbar">
+      <label class="search-field"><span>⌕</span><input id="photoSearch" type="search" placeholder="Поиск по имени файла"></label>
+      <label class="primary-button compact upload-label">+ Загрузить<input id="pickerUpload" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden></label>
+    </div>
+    <div class="photo-library" id="pickerLibrary"></div>
+    <p class="toolbar-note">Нажмите на фото, чтобы добавить или убрать его из выбранного набора.</p>
+    <div class="dialog-actions"><button class="secondary-button" type="button" data-close="photoDialog">Отмена</button><button class="primary-button compact" id="applyPhotos" type="button">Прикрепить</button></div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

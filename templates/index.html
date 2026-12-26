@@ -1,23 +1,176 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kyrgyzstan Travel</title>
-<meta name="claude:search" content="A dark travel landing page prototype for Kyrgyzstan with a trip search panel, top locations, a regional map and tour cards with prices. Booking buttons are a demonstration.">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../static/css/style.css"></head><body>
-<header><a class="logo" href="#top"><b>▲</b>Kyrgyzstan Travel</a><nav id="nav"></nav><span><button class="ghost" id="lang">EN 🌐</button> <button class="ghost" id="find" aria-label="Search">🔍</button></span></header>
-<div class="hero" id="top"><h1 data-i="h1"></h1><p data-i="sub"></p>
-<div class="search"><label><span data-i="reg"></span><select id="reg"></select></label><label><span data-i="act"></span><select id="act"></select></label><label><span data-i="date"></span><input type="date" id="date"></label><label><span data-i="guests"></span><input type="number" id="guests" min="1" max="12" value="2"></label><button id="plan" data-i="plan"></button></div>
-</div>
-<section id="dest"><div class="w"><h2 data-i="top"></h2><div class="grid" id="places"></div><div class="center"><button class="ghost" id="all" data-i="all"></button></div></div></section>
-<section id="map" style="background:var(--alt)"><div class="w"><h2 data-i="map"></h2><div class="center" id="filters"></div>
-<svg viewBox="316 162 648 440"><polygon fill="#14201d" points="494,323 576,340 585,310 613,301 685,322 705,316 863,323 888,341 920,349 912,360 833,388 815,408 750,414 731,446 677,440 643,449 594,472 601,485 586,497 490,504 429,488 372,492 377,462 440,472 450,455 490,460 540,432 540,418 495,397 458,410 421,390 462,358 448,353 460,330"/><g id="dots"></g></svg><div class="grid" id="regions"></div></div></section>
-<section id="tours"><div class="w"><h2 data-i="tours"></h2><p class="center" id="found"></p><div class="grid tours" id="list"></div><div class="center"><button class="ghost" id="reset" data-i="view"></button></div></div></section>
-<section id="itin" style="background:var(--alt)"><div class="w"><h2 data-i="itin"></h2><div id="plans"></div></div></section>
-<section id="serv"><div class="w"><h2 data-i="serv"></h2><div class="grid tours" id="services"></div></div></section>
-<section id="guide" style="background:var(--alt)"><div class="w"><h2 data-i="guide"></h2><div id="faq"></div></div></section>
-<section id="about"><div class="w center"><h2 data-i="about"></h2><p data-i="abt"></p><button data-book="Question" data-i="ask"></button> <a class="ghost" target="_blank" rel="noopener" href="https://wa.me/?text=Kyrgyzstan%20Travel">WhatsApp</a> <a class="ghost" target="_blank" rel="noopener" href="https://t.me/share/url?url=Kyrgyzstan%20Travel">Telegram</a><p>Prototype with sample prices and ratings.</p></div></section>
-<dialog id="dlg"><button class="ghost x" id="close">✕</button><div id="box"></div></dialog>
-<script src="../static/js/app.js"></script></body></html>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f4">
+  <title>Kyrgyzstan Travel — мягкие путешествия по Кыргызстану</title>
+  <meta name="description" content="Горные озёра, юрты кочевников и история Шёлкового пути. Подбор туров и маршрутов по Кыргызстану.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header id="siteHeader">
+    <div class="w header-inner">
+      <a class="logo" href="#top"><b>▲</b><span data-i="brand">Kyrgyzstan Travel</span></a>
+      <nav id="nav" aria-label="Навигация"></nav>
+      <div class="header-actions">
+        <button class="icon-button" id="motionToggle" type="button" aria-label="Переключить лёгкий режим анимаций" title="Лёгкий режим анимаций">◌</button>
+        <button class="icon-button" id="lang" type="button" aria-label="Сменить язык">RU 🌐</button>
+        <button class="icon-button" id="find" type="button" aria-label="Поиск">⌕</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-backdrop" aria-hidden="true"><span class="hero-glow"></span></div>
+      <div class="w hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal" style="--d:0ms"><span class="eyebrow-line"></span><span id="badge"></span></p>
+          <h1 class="reveal" style="--d:70ms" id="heroTitle"></h1>
+          <p class="hero-lead reveal" style="--d:140ms" id="heroSub"></p>
+
+          <div class="search reveal" style="--d:210ms">
+            <label><span data-i="reg">Регион</span><select id="reg"></select></label>
+            <label><span data-i="act">Активность</span><select id="act"></select></label>
+            <label><span data-i="date">Дата</span><input type="date" id="date"></label>
+            <label><span data-i="guests">Гости</span><input type="number" id="guests" min="1" max="12" value="2"></label>
+            <button class="btn-primary" id="plan" type="button"><span data-i="plan">Подобрать тур →</span></button>
+          </div>
+          <p class="hero-hint reveal" style="--d:280ms" data-i="heroHint">Нажмите на любое место или тур, чтобы прочитать о нём и посмотреть фотографии.</p>
+        </div>
+        <div class="hero-visual reveal" style="--d:160ms">
+          <div class="hero-photo-frame">
+            <img id="heroImage" src="/static/img/places/son-kul-1.jpg" alt="Кыргызстан" fetchpriority="high" decoding="async">
+          </div>
+          <div class="hero-photo-caption">
+            <span class="caption-dot"></span>
+            <span data-i="caption">Тихие горы, тёплые люди</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dest">
+      <div class="w">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span data-i="top">Топ-5 мест</span></p>
+            <h2 data-i="topTitle">Места, в которые хочется возвращаться</h2>
+          </div>
+          <button class="btn-ghost" id="all" type="button" data-i="all">Все локации</button>
+        </div>
+        <div class="grid" id="places"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="map">
+      <div class="w">
+        <div class="section-head center-col reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i="map">Карта регионов</span></p>
+          <h2 data-i="mapTitle">Семь областей Кыргызстана</h2>
+        </div>
+        <div class="center" id="filters"></div>
+        <div class="map-wrap reveal">
+          <svg viewBox="316 162 648 440" role="img" aria-label="Карта регионов Кыргызстана">
+            <polygon class="map-land" points="494,323 576,340 585,310 613,301 685,322 705,316 863,323 888,341 920,349 912,360 833,388 815,408 750,414 731,446 677,440 643,449 594,472 601,485 586,497 490,504 429,488 372,492 377,462 440,472 450,455 490,460 540,432 540,418 495,397 458,410 421,390 462,358 448,353 460,330"/>
+            <g id="dots"></g>
+          </svg>
+        </div>
+        <div class="grid regions-grid" id="regions"></div>
+      </div>
+    </section>
+
+    <section class="section" id="tours">
+      <div class="w">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span data-i="tours">Туры и активности</span></p>
+            <h2 data-i="toursTitle">Маршруты под ваш ритм</h2>
+          </div>
+          <p class="found" id="found"></p>
+        </div>
+        <div class="grid tours" id="list"></div>
+        <div class="center"><button class="btn-ghost" id="reset" type="button" data-i="view">Все туры</button></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="itin">
+      <div class="w">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span data-i="itin">Маршруты</span></p>
+            <h2 data-i="itinTitle">Готовые идеи для поездки</h2>
+          </div>
+        </div>
+        <div id="plans"></div>
+      </div>
+    </section>
+
+    <section class="section" id="serv">
+      <div class="w">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span data-i="serv">Услуги</span></p>
+            <h2 data-i="servTitle">Забота на каждом километре</h2>
+          </div>
+        </div>
+        <div class="grid tours" id="services"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="guide">
+      <div class="w">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span data-i="guide">Туристу</span></p>
+            <h2 data-i="guideTitle">Небольшая памятка</h2>
+          </div>
+        </div>
+        <div id="faq"></div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="w center reveal">
+        <p class="eyebrow center-eyebrow"><span class="eyebrow-line"></span><span data-i="about">О проекте</span></p>
+        <h2 id="aboutHeading">Кыргызстан без спешки</h2>
+        <p class="about-text" id="aboutText"></p>
+        <div class="about-actions">
+          <button class="btn-primary" data-book="Вопрос" type="button"><span data-i="ask">Задать вопрос</span></button>
+          <a class="btn-ghost" target="_blank" rel="noopener" id="whatsappLink" href="https://wa.me/?text=Kyrgyzstan%20Travel">WhatsApp</a>
+          <a class="btn-ghost" target="_blank" rel="noopener" id="telegramLink" href="https://t.me/share/url?url=Kyrgyzstan%20Travel">Telegram</a>
+        </div>
+        <p class="footer-note" id="footerNote"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="w footer-inner">
+      <span id="footerBrand">Kyrgyzstan Travel</span>
+      <span id="footerContacts"></span>
+      <a href="/admin" class="admin-link">Админ-панель ↗</a>
+    </div>
+  </footer>
+
+  <dialog class="dlg" id="dlg" aria-label="Подробности">
+    <button class="dlg-close" id="close" type="button" aria-label="Закрыть">×</button>
+    <div id="box"></div>
+  </dialog>
+
+  <button class="chat-fab" id="chatFab" type="button" aria-label="Помощник по поездке" title="Помощник по поездке">💬</button>
+  <section class="chat-panel" id="chatPanel" hidden aria-label="Помощник по поездке">
+    <header class="chat-head"><div><strong data-i="chatTitle">Помощник</strong><small data-i="chatSub">Подскажу по местам и турам</small></div><button class="dlg-close" id="chatClose" type="button" aria-label="Закрыть">×</button></header>
+    <div class="chat-log" id="chatLog"></div>
+    <div class="chat-quick" id="chatQuick"></div>
+    <form class="chat-input" id="chatForm"><input id="chatText" type="text" autocomplete="off" placeholder="Спросите о месте или туре…"><button type="submit" aria-label="Отправить">➤</button></form>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

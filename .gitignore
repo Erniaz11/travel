@@ -1,4 +1,5 @@
 data/admin.key
+static/img/uploads/
 __pycache__/
 *.pyc
 .env
