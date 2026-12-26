@@ -17,6 +17,7 @@ import json
 import mimetypes
 import os
 import re
+import secrets
 import sqlite3
 import sys
 import threading
@@ -73,7 +74,7 @@ def setup() -> None:
     elif KEY_FILE.is_file():
         ADMIN_KEY = KEY_FILE.read_text(encoding="utf-8").strip()
     else:
-        ADMIN_KEY = "kyrgyz-travel-2027"
+        ADMIN_KEY = secrets.token_hex(32)
         KEY_FILE.write_text(ADMIN_KEY + "\n", encoding="utf-8")
 
     init_db()

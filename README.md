@@ -25,7 +25,7 @@ python server.py --host 0.0.0.0 --port 8000
 | `http://127.0.0.1:8000/admin` | Админ-панель (`templates/admin.html`) |
 | `http://127.0.0.1:8000/api/health` | Проверка работы сервера |
 
-Ключ администратора при первом запуске создаётся в `data/admin.key` (по умолчанию `kyrgyz-travel-2027`) и печатается в консоли.
+Ключ администратора при первом запуске создаётся автоматически в `data/admin.key` и печатается в консоли.
 Его можно переопределить переменной окружения `ADMIN_KEY` или файлом `ADMIN_KEY_FILE`.
 Путь к БД — `data/travel.db`, переопределяется переменной `TRAVEL_DB`.
 
@@ -53,16 +53,16 @@ curl -X POST http://127.0.0.1:8000/api/requests ^
   -d "{\"item\":\"Ala-Kul Lake Trek\",\"name\":\"Аня\",\"contact\":\"+7 900 123-45-67\",\"date\":\"2027-07-15\",\"guests\":2}"
 
 # Посмотреть заявки (админ)
-curl http://127.0.0.1:8000/api/requests -H "x-admin-key: kyrgyz-travel-2027"
+curl http://127.0.0.1:8000/api/requests -H "x-admin-key: <КЛЮЧ_АДМИНИСТРАТОРА>"
 
 # Сменить статус заявки №1
 curl -X PATCH http://127.0.0.1:8000/api/requests/1 ^
-  -H "x-admin-key: kyrgyz-travel-2027" -H "Content-Type: application/json" ^
+  -H "x-admin-key: <КЛЮЧ_АДМИНИСТРАТОРА>" -H "Content-Type: application/json" ^
   -d "{\"status\":\"confirmed\"}"
 
 # Сохранить туры
 curl -X PUT http://127.0.0.1:8000/api/tours ^
-  -H "x-admin-key: kyrgyz-travel-2027" -H "Content-Type: application/json" ^
+  -H "x-admin-key: <КЛЮЧ_АДМИНИСТРАТОРА>" -H "Content-Type: application/json" ^
   -d "[[\"Ala-Kul Lake Trek\",\"Issyk-Kul\",\"Trekking\",4,680,\"Challenging\"]]"
 ```
 
