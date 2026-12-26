@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kyrgyzstan Travel</title>
+<meta name="claude:search" content="A dark travel landing page prototype for Kyrgyzstan with a trip search panel, top locations, a regional map and tour cards with prices. Booking buttons are a demonstration.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../static/css/style.css"></head><body>
+<header><a class="logo" href="#top"><b>▲</b>Kyrgyzstan Travel</a><nav id="nav"></nav><span><button class="ghost" id="lang">EN 🌐</button> <button class="ghost" id="find" aria-label="Search">🔍</button></span></header>
+<div class="hero" id="top"><h1 data-i="h1"></h1><p data-i="sub"></p>
+<div class="search"><label><span data-i="reg"></span><select id="reg"></select></label><label><span data-i="act"></span><select id="act"></select></label><label><span data-i="date"></span><input type="date" id="date"></label><label><span data-i="guests"></span><input type="number" id="guests" min="1" max="12" value="2"></label><button id="plan" data-i="plan"></button></div>
+</div>
+<section id="dest"><div class="w"><h2 data-i="top"></h2><div class="grid" id="places"></div><div class="center"><button class="ghost" id="all" data-i="all"></button></div></div></section>
+<section id="map" style="background:var(--alt)"><div class="w"><h2 data-i="map"></h2><div class="center" id="filters"></div>
+<svg viewBox="316 162 648 440"><polygon fill="#14201d" points="494,323 576,340 585,310 613,301 685,322 705,316 863,323 888,341 920,349 912,360 833,388 815,408 750,414 731,446 677,440 643,449 594,472 601,485 586,497 490,504 429,488 372,492 377,462 440,472 450,455 490,460 540,432 540,418 495,397 458,410 421,390 462,358 448,353 460,330"/><g id="dots"></g></svg><div class="grid" id="regions"></div></div></section>
+<section id="tours"><div class="w"><h2 data-i="tours"></h2><p class="center" id="found"></p><div class="grid tours" id="list"></div><div class="center"><button class="ghost" id="reset" data-i="view"></button></div></div></section>
+<section id="itin" style="background:var(--alt)"><div class="w"><h2 data-i="itin"></h2><div id="plans"></div></div></section>
+<section id="serv"><div class="w"><h2 data-i="serv"></h2><div class="grid tours" id="services"></div></div></section>
+<section id="guide" style="background:var(--alt)"><div class="w"><h2 data-i="guide"></h2><div id="faq"></div></div></section>
+<section id="about"><div class="w center"><h2 data-i="about"></h2><p data-i="abt"></p><button data-book="Question" data-i="ask"></button> <a class="ghost" target="_blank" rel="noopener" href="https://wa.me/?text=Kyrgyzstan%20Travel">WhatsApp</a> <a class="ghost" target="_blank" rel="noopener" href="https://t.me/share/url?url=Kyrgyzstan%20Travel">Telegram</a><p>Prototype with sample prices and ratings.</p></div></section>
+<dialog id="dlg"><button class="ghost x" id="close">✕</button><div id="box"></div></dialog>
+<script src="../static/js/app.js"></script></body></html>
